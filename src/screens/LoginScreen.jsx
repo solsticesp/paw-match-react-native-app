@@ -31,11 +31,16 @@ export default function LoginScreen({ navigation }) {
             return;
         }
 
-        await login(
-            values.email.trim().toLowerCase(),
-            values.password
-        );
-    }
+        try {
+            await login(
+                values.email.trim().toLowerCase(),
+                values.password
+            );
+
+        } catch (error) {
+            Alert.alert("Login Failed", error.message);
+        }
+    };
 
     const signUpHandler = () => {
         navigation.navigate('SignUp');
