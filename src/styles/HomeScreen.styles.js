@@ -45,6 +45,21 @@ export default StyleSheet.create({
         color: colors.primaryDark,
         fontWeight: "600",
     },
+    headerActions: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 10,
+    },
+    searchButton: {
+        width: 42,
+        height: 42,
+        borderRadius: radius.pill,
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.border,
+        justifyContent: "center",
+        alignItems: "center",
+    },
     banner: {
         flexDirection: "row",
         height: 220,

@@ -13,9 +13,10 @@ import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect } from "@react-navigation/native";
 
 import styles from "../styles/MyPetsScreen.styles";
-import MyPetCard from "../components/MyPetCard";
+import SwipablePetCard from "../components/SwipablePetCard";
 import { petsApi } from "../api";
 import { useUserContext } from "../contexts/user/UserContext";
+import SwipeableCard from "../components/SwipeableCard";
 
 export default function MyPetsScreen({ navigation }) {
     const [pets, setPets] = useState([]);
@@ -136,9 +137,14 @@ export default function MyPetsScreen({ navigation }) {
 
                     <View style={styles.petList}>
                         {pets.map((pet) => (
-                            <MyPetCard
+                            <SwipeableCard
                                 key={pet.id}
                                 pet={pet}
+                                onPress={(id) =>
+                                    navigation.navigate("PetDetails", {
+                                        petId: id,
+                                    })
+                                }
                                 onEdit={(id) =>
                                     navigation.navigate("AddPet", {
                                         petId: id,

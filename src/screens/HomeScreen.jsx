@@ -43,7 +43,7 @@ export default function HomeScreen({ navigation }) {
 
     const renderHeader = () => (
         <View>
-            <View style={styles.topRow}>
+            {/* <View style={styles.topRow}>
                 <View>
                     <Text style={styles.greeting}>Hello, {firstName}</Text>
                     <Text style={styles.subtitle}>
@@ -59,6 +59,38 @@ export default function HomeScreen({ navigation }) {
                         {initials || "U"}
                     </Text>
                 </Pressable>
+            </View> */}
+            <View style={styles.topRow}>
+                <View>
+                    <Text style={styles.greeting}>Hello, {firstName}</Text>
+                    <Text style={styles.subtitle}>
+                        Let's find a pet a home ❤️
+                    </Text>
+                </View>
+
+                <View style={styles.headerActions}>
+                    <Pressable
+                        style={styles.searchButton}
+                        onPress={() => navigation.navigate("BrowsePets")}
+                        hitSlop={15}
+                    >
+                        <Ionicons
+                            name="search-outline"
+                            size={22}
+                            color={colors.primaryDark}
+                        />
+                    </Pressable>
+
+                    <Pressable
+                        style={styles.avatar}
+                        onPress={() => navigation.navigate("Profile")}
+                        hitSlop={15}
+                    >
+                        <Text style={styles.avatarText}>
+                            {initials || "U"}
+                        </Text>
+                    </Pressable>
+                </View>
             </View>
 
             <View style={styles.banner}>

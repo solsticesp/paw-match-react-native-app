@@ -9,6 +9,7 @@ export default function ScreenHeader({ title, onBack }) {
             <Pressable
                 style={styles.backButton}
                 onPress={onBack}
+                hitSlop={15}
             >
                 <Ionicons name="arrow-back" size={24} color="#333" />
             </Pressable>
