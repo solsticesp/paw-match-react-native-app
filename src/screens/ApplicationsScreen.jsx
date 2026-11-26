@@ -10,10 +10,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect } from "@react-navigation/native";
-
 import { applicationsApi } from "../api";
 import { useUserContext } from "../contexts/user/UserContext";
-
 import styles from "../styles/ApplicationsScreen.styles";
 import ApplicationCard from "../components/ApplicationCard";
 

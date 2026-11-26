@@ -1,4 +1,3 @@
-
 import { auth } from "./api";
 
 export const register = async (email, password, firstName, lastName) => {

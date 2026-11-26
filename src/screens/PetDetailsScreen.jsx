@@ -2,10 +2,9 @@ import { View, Text, Image, ScrollView, Pressable, RefreshControl, Alert } from 
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useState } from 'react';
-
-import styles from "../styles/PetDetailsScreen.styles";
 import { petsApi } from '../api';
 import { useUserContext } from "../contexts/user/UserContext";
+import styles from "../styles/PetDetailsScreen.styles";
 
 export default function PetDetailsScreen({
     navigation,
@@ -126,7 +125,6 @@ export default function PetDetailsScreen({
                     </Pressable>
                 </View>
             )}
-
         </SafeAreaView>
     );
 }

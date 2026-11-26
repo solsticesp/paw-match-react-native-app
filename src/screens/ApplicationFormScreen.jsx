@@ -9,7 +9,6 @@ import {
     ScrollView,
     Alert,
 } from "react-native";
-
 import { useState } from "react";
 import styles from "../styles/ApllicationFormScreen.styles";
 import { SafeAreaView } from "react-native-safe-area-context";

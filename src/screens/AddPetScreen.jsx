@@ -1,8 +1,6 @@
 import * as Location from 'expo-location';
 import { Text, ScrollView, Alert, KeyboardAvoidingView, Platform } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
-
 import styles from "../styles/AddPetScreen.styles";
 import { useEffect, useState } from "react";
 import { petsApi, categoryApi } from "../api";
