@@ -6,12 +6,9 @@ import {
     TextInput,
     KeyboardAvoidingView,
     Platform,
-    Keyboard,
     ScrollView,
-    TouchableWithoutFeedback,
     Alert,
 } from "react-native";
-
 import { useState } from "react";
 import styles from "../styles/ApllicationFormScreen.styles";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -29,7 +26,6 @@ export default function ApllicationFormScreen({ navigation, route }) {
     const [email, setEmail] = useState("");
     const [phone, setPhone] = useState("");
     const [message, setMessage] = useState("");
-
 
     const submitHandler = async () => {
         if (!fullName.trim() || !email.trim() || !phone.trim()) {
@@ -96,108 +92,112 @@ export default function ApllicationFormScreen({ navigation, route }) {
     };
 
 
+
     return (
-        <SafeAreaView style={styles.container} edges={["top", "bottom"]}>
+        <SafeAreaView
+            style={styles.container}
+            edges={["top", "bottom"]}
+        >
             <KeyboardAvoidingView
                 style={{ flex: 1 }}
                 behavior={Platform.OS === "ios" ? "padding" : "height"}
+                keyboardVerticalOffset={0}
             >
-                <TouchableWithoutFeedback
-                    onPress={Keyboard.dismiss}
-                    accessible={false}
+                <ScrollView
+                    style={{ flex: 1 }}
+                    contentContainerStyle={[
+                        styles.content,
+                        { flexGrow: 1, paddingBottom: 30 },
+                    ]}
+                    keyboardShouldPersistTaps="handled"
+                    keyboardDismissMode={
+                        Platform.OS === "ios" ? "interactive" : "on-drag"
+                    }
+                    showsVerticalScrollIndicator={false}
                 >
-                    <View style={{ flex: 1 }}>
-                        <ScrollView
-                            contentContainerStyle={[
-                                styles.content,
-                                { flexGrow: 1 },
-                            ]}
-                            keyboardShouldPersistTaps="handled"
-                            showsVerticalScrollIndicator={false}
-                        >
+                    <ScreenHeader
+                        title="Adoption Application"
+                        onBack={() => navigation.goBack()}
+                    />
 
-                            <ScreenHeader
-                                title="Adoption Application"
-                                onBack={() => navigation.goBack()}
-                            />
+                    <View style={styles.petSummary}>
+                        <Image
+                            source={{ uri: pet.image_url }}
+                            style={styles.petImage}
+                            resizeMode="cover"
+                        />
 
-                            <View style={styles.petSummary}>
-                                <Image
-                                    source={{ uri: pet.image_url }}
-                                    style={styles.petImage}
-                                    resizeMode="cover"
-                                />
-
-                                <View>
-                                    <Text style={styles.petName}>
-                                        {pet.name}
-                                    </Text>
-                                    <Text style={styles.petMeta}>
-                                        {pet.age} {pet.age === 1 ? "year" : "years"} • {pet.categories?.name}
-                                    </Text>
-                                </View>
-                            </View>
-
-                            <Text style={styles.sectionTitle}>
-                                Your Information
+                        <View>
+                            <Text style={styles.petName}>
+                                {pet.name}
                             </Text>
-
-                            <View style={styles.inputGroup}>
-                                <TextInput
-                                    style={styles.input}
-                                    placeholder="Full Name"
-                                    value={fullName}
-                                    onChangeText={setFullName}
-                                    autoCapitalize="words"
-                                />
-
-                                <TextInput
-                                    style={styles.input}
-                                    placeholder="Email Address"
-                                    value={email}
-                                    onChangeText={setEmail}
-                                    keyboardType="email-address"
-                                    autoCapitalize="none"
-                                />
-
-                                <TextInput
-                                    style={styles.input}
-                                    placeholder="Phone Number"
-                                    value={phone}
-                                    onChangeText={setPhone}
-                                    keyboardType="phone-pad"
-                                />
-
-                                <Text style={styles.sectionTitle}>
-                                    Why do you want to adopt {pet.name}?
-                                </Text>
-
-                                <TextInput
-                                    style={[styles.messageInput, styles.input]}
-                                    placeholder="Tell us more about yourself..."
-                                    value={message}
-                                    onChangeText={setMessage}
-                                    multiline
-                                    numberOfLines={4}
-                                    textAlignVertical="top"
-                                />
-                            </View>
-
-                            <Pressable
-                                style={[
-                                    styles.submitButton,
-                                    isSubmitting && { opacity: 0.6 },
-                                ]}
-                                onPress={submitHandler}
-                                disabled={isSubmitting}
-                            >
-                                <Text style={styles.submitButtonText}>
-                                    {isSubmitting ? "Submitting..." : "Submit Application"}
-                                </Text>
-                            </Pressable>
-                        </ScrollView>
+                            <Text style={styles.petMeta}>
+                                {pet.age} {pet.age === 1 ? "year" : "years"} • {pet.categories?.name}
+                            </Text>
+                        </View>
                     </View>
-                </TouchableWithoutFeedback>
+
+                    <Text style={styles.sectionTitle}>
+                        Your Information
+                    </Text>
+
+                    <View style={styles.inputGroup}>
+                        <TextInput
+                            style={styles.input}
+                            placeholder="Full Name"
+                            value={fullName}
+                            onChangeText={setFullName}
+                            autoCapitalize="words"
+                        />
+
+                        <TextInput
+                            style={styles.input}
+                            placeholder="Email Address"
+                            value={email}
+                            onChangeText={setEmail}
+                            keyboardType="email-address"
+                            autoCapitalize="none"
+                        />
+
+                        <TextInput
+                            style={styles.input}
+                            placeholder="Phone Number"
+                            value={phone}
+                            onChangeText={setPhone}
+                            keyboardType="phone-pad"
+                        />
+
+                        <Text style={styles.sectionTitle}>
+                            Why do you want to adopt {pet.name}?
+                        </Text>
+
+                        <TextInput
+                            style={[styles.messageInput, styles.input]}
+                            placeholder="Tell us more about yourself..."
+                            value={message}
+                            onChangeText={setMessage}
+                            multiline
+                            numberOfLines={4}
+                            textAlignVertical="top"
+                        />
+                    </View>
+
+                    <Pressable
+                        style={[
+                            styles.submitButton,
+                            isSubmitting && { opacity: 0.6 },
+                        ]}
+                        onPress={submitHandler}
+                        disabled={isSubmitting}
+                    >
+                        <Text style={styles.submitButtonText}>
+                            {isSubmitting
+                                ? "Submitting..."
+                                : "Submit Application"}
+                        </Text>
+                    </Pressable>
+
+                </ScrollView>
             </KeyboardAvoidingView>
         </SafeAreaView>
     );

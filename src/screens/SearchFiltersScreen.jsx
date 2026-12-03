@@ -4,7 +4,6 @@ import {
     Text,
     FlatList,
     TextInput,
-    Pressable,
     Alert,
     RefreshControl,
 } from "react-native";
@@ -127,7 +126,6 @@ export default function SearchFiltersScreen({
                     </Text>
                 }
             />
-
         </SafeAreaView>
     );
 }

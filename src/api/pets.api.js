@@ -26,7 +26,7 @@ export async function getMyPets(userId) {
 
 export async function getFeatured() {
     const response = await api.get(
-        '/pets?select=*,categories(name)&status=eq.Available&order=created_at.desc&limit=6'
+        '/pets?select=*,categories(name)&status=eq.Available&order=created_at.desc&limit=12'
     );
 
     return response.data;

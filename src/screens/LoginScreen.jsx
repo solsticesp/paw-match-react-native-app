@@ -1,4 +1,13 @@
-import { View, Text, TextInput, Pressable, KeyboardAvoidingView, Platform, ScrollView, Alert } from "react-native";
+import { 
+    View, 
+    Text, 
+    TextInput, 
+    Pressable, 
+    KeyboardAvoidingView, 
+    Platform, 
+    ScrollView, 
+    Alert 
+} from "react-native";
 import styles from "../styles/LoginScreen.styles";
 import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
@@ -31,11 +40,16 @@ export default function LoginScreen({ navigation }) {
             return;
         }
 
-        await login(
-            values.email.trim().toLowerCase(),
-            values.password
-        );
-    }
+        try {
+            await login(
+                values.email.trim().toLowerCase(),
+                values.password
+            );
+
+        } catch (error) {
+            Alert.alert("Login Failed", error.message);
+        }
+    };
 
     const signUpHandler = () => {
         navigation.navigate('SignUp');

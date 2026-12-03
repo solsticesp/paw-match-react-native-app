@@ -68,7 +68,6 @@ export default function SignUpScreen({ navigation }) {
                         autoCorrect={false}
                         autoCapitalize="words"
                     />
-
                     <TextInput
                         style={styles.input}
                         placeholder="Last Name"
@@ -93,7 +92,6 @@ export default function SignUpScreen({ navigation }) {
                         value={values.password}
                         secureTextEntry
                     />
-
                     <TextInput
                         style={styles.input}
                         placeholder="Repeat Password"
@@ -112,7 +110,6 @@ export default function SignUpScreen({ navigation }) {
                         <Text style={styles.link}>Log In</Text>
                     </Pressable>
                 </View>
-
             </ScrollView>
         </KeyboardAvoidingView>
     );

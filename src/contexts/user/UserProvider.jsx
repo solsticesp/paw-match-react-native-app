@@ -1,4 +1,3 @@
-
 import { useEffect } from 'react';
 import { UserContext } from './UserContext';
 import { authApi } from '../../api';

@@ -6,13 +6,12 @@ import {
     FlatList,
     ActivityIndicator,
     Alert,
+    RefreshControl,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect } from "@react-navigation/native";
-
 import { applicationsApi } from "../api";
 import { useUserContext } from "../contexts/user/UserContext";
-
 import styles from "../styles/ApplicationsScreen.styles";
 import ApplicationCard from "../components/ApplicationCard";
 
@@ -22,12 +21,17 @@ export default function ApplicationsScreen({ navigation }) {
     const [activeTab, setActiveTab] = useState("sent");
     const [applications, setApplications] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [isRefreshing, setIsRefreshing] = useState(false);
 
-    const loadApplications = useCallback(async () => {
+    const loadApplications = useCallback(async (refresh = false) => {
         if (!user?.id) return;
 
         try {
-            setIsLoading(true);
+            if (refresh) {
+                setIsRefreshing(true);
+            } else {
+                setIsLoading(true);
+            }
 
             const data =
                 activeTab === "sent"
@@ -36,20 +40,16 @@ export default function ApplicationsScreen({ navigation }) {
 
             const formattedApplications = data.map((item) => ({
                 id: item.id,
-
                 petId: item.pets?.id,
                 petName: item.pets?.name,
                 petImage: item.pets?.image_url,
                 petAge: item.pets?.age,
                 petSpecies: item.pets?.categories?.name,
-
                 applicantName: item.full_name,
                 email: item.email,
                 phone: item.phone,
                 message: item.message,
-
                 status: item.status,
-
                 date: new Date(item.created_at).toLocaleDateString(),
             }));
 
@@ -67,6 +67,7 @@ export default function ApplicationsScreen({ navigation }) {
             );
         } finally {
             setIsLoading(false);
+            setIsRefreshing(false);
         }
     }, [activeTab, user?.id]);
 
@@ -79,7 +80,7 @@ export default function ApplicationsScreen({ navigation }) {
     return (
         <SafeAreaView
             style={styles.container}
-            edges={["top", "bottom"]}
+            edges={["top"]}
         >
             <View style={styles.content}>
                 <View style={styles.header}>
@@ -156,6 +157,14 @@ export default function ApplicationsScreen({ navigation }) {
                             </Text>
                         }
                         showsVerticalScrollIndicator={false}
+                        refreshControl={
+                            <RefreshControl
+                                refreshing={isRefreshing}
+                                onRefresh={() => loadApplications(true)}
+                                tintColor="#58745A"
+                                colors={["#58745A"]}
+                            />
+                        }
                     />
                 )}
             </View>

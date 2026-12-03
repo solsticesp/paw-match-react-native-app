@@ -1,22 +1,15 @@
 import * as Location from 'expo-location';
-import {
-    View,
-    Text,
-    Pressable,
-    TextInput,
-    ScrollView,
-    Alert,
-} from "react-native";
+import { Text, ScrollView, Alert, KeyboardAvoidingView, Platform } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
-
 import styles from "../styles/AddPetScreen.styles";
-import { colors } from "../styles/theme";
 import { useEffect, useState } from "react";
 import { petsApi, categoryApi } from "../api";
 import ScreenHeader from "../components/ScreenHeader";
-import PhotoPicker from '../components/PhotoPicker';
+import PhotoPicker from '../components/add-pet/PhotoPicker';
 import { useUserContext } from '../contexts/user/UserContext';
+import PetBasicInfo from '../components/add-pet/PetBasicInfo';
+import PetAdditionalInfo from '../components/add-pet/PetAdditionalInfo';
+import PetFormActions from '../components/add-pet/PetFormActions';
 
 
 export default function AddPetScreen({
@@ -175,137 +168,50 @@ export default function AddPetScreen({
 
     return (
         <SafeAreaView style={styles.container} edges={["top", "bottom"]}>
-            <ScrollView
-                contentContainerStyle={styles.content}
-                showsVerticalScrollIndicator={false}
+            <KeyboardAvoidingView
+                style={{ flex: 1 }}
+                behavior={Platform.OS === "ios" ? "padding" : "height"}
+                keyboardVerticalOffset={0}
             >
-                <ScreenHeader
-                    title={isEditing ? "Edit Pet" : "Add a Pet"}
-                    onBack={() => navigation.goBack()}
-                />
-
-                <Text style={styles.subtitle}>
-                    {isEditing
-                        ? "Update your pet's information."
-                        : "Help a furry friend find their forever home."}
-                </Text>
-
-                <PhotoPicker
-                    imageUri={form.imageUrl}
-                    onImageSelected={(uri) => updateField("imageUrl", uri)}
-                />
-
-                <Text style={styles.sectionTitle}>Basic Information</Text>
-
-                <View style={styles.inputGroup}>
-                    <Text style={styles.label}>Pet Name</Text>
-                    <TextInput
-                        style={styles.input}
-                        value={form.name}
-                        placeholder="Enter pet name"
-                        placeholderTextColor="#777D74"
-                        onChangeText={(value) => updateField("name", value)}
-                    />
-                </View>
-
-                <View style={styles.row}>
-                    <View style={styles.inputGroup}>
-                        <Text style={styles.label}>Species</Text>
-                        <View style={styles.optionRow}>
-                            {categories.map((item) => (
-                                <Pressable
-                                    key={item.id}
-                                    style={[
-                                        styles.optionChip,
-                                        form.species === item.id && styles.selectedOptionChip,
-                                    ]}
-                                    onPress={() => updateField("species", item.id)}
-                                >
-                                    <Text
-                                        style={[
-                                            styles.optionText,
-                                            form.species === item.id && styles.selectedOptionText,
-                                        ]}
-                                    >
-                                        {item.name}
-                                    </Text>
-                                </Pressable>
-                            ))}
-                        </View>
-                    </View>
-
-                    <View style={styles.halfInput}>
-                        <Text style={styles.label}>Age</Text>
-                        <TextInput
-                            style={styles.input}
-                            value={form.age}
-                            placeholder="e.g. 2 years"
-                            placeholderTextColor="#777D74"
-                            onChangeText={(value) => updateField("age", value)}
-                            keyboardType="numeric"
-                        />
-                    </View>
-                </View>
-
-                <Text style={styles.sectionTitle}>
-                    Additional Information
-                </Text>
-
-                <View style={styles.inputGroup}>
-                    <Text style={styles.label}>Location</Text>
-                    <TextInput
-                        style={styles.input}
-                        placeholder="City or town"
-                        placeholderTextColor="#777D74"
-                        value={form.location}
-                        onChangeText={(value) => updateField("location", value)}
-                    />
-                    <Pressable
-                        style={styles.locationButton}
-                        onPress={useCurrentLocationHandler}
-                    >
-                        <Ionicons
-                            name="navigate-outline"
-                            size={17}
-                            color={colors.primary}
-                        />
-                        <Text style={styles.locationButtonText}>
-                            Use my location
-                        </Text>
-                    </Pressable>
-                </View>
-
-                <View style={styles.inputGroup}>
-                    <Text style={styles.label}>About the Pet</Text>
-                    <TextInput
-                        style={[styles.input, styles.textArea]}
-                        placeholder="Tell us about your pet's personality, habits and needs..."
-                        value={form.description}
-                        onChangeText={(value) => updateField("description", value)}
-                        placeholderTextColor="#777D74"
-                        multiline
-                        numberOfLines={5}
-                        textAlignVertical="top"
-                    />
-                </View>
-
-                <Pressable
-                    style={styles.submitButton}
-                    onPress={handleSubmit}
-                    disabled={isSubmitting}
+                <ScrollView
+                    contentContainerStyle={styles.content}
+                    showsVerticalScrollIndicator={false}
                 >
-                    <Text style={styles.submitButtonText}>
-                        {isSubmitting
-                            ? "Saving..."
-                            : isEditing
-                                ? "Update Pet"
-                                : "Publish Pet"}
+                    <ScreenHeader
+                        title={isEditing ? "Edit Pet" : "Add a Pet"}
+                        onBack={() => navigation.goBack()}
+                    />
+
+                    <Text style={styles.subtitle}>
+                        {isEditing
+                            ? "Update your pet's information."
+                            : "Help a furry friend find their forever home."}
                     </Text>
 
-                    <Ionicons name="paw" size={18} color="#FFFFFF" />
-                </Pressable>
+                    <PhotoPicker
+                        imageUri={form.imageUrl}
+                        onImageSelected={(uri) => updateField("imageUrl", uri)}
+                    />
 
-            </ScrollView>
+                    <PetBasicInfo
+                        form={form}
+                        categories={categories}
+                        updateField={updateField}
+                    />
+
+                    <PetAdditionalInfo
+                        form={form}
+                        updateField={updateField}
+                        onUseLocation={useCurrentLocationHandler}
+                    />
+
+                    <PetFormActions
+                        isSubmitting={isSubmitting}
+                        isEditing={isEditing}
+                        onSubmit={handleSubmit}
+                    />
+                </ScrollView>
+            </KeyboardAvoidingView>
         </SafeAreaView>
     );
 }

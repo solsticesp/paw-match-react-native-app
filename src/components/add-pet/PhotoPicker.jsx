@@ -7,8 +7,7 @@ import {
     StyleSheet,
 } from "react-native";
 import * as ImagePicker from 'expo-image-picker';
-import { colors, radius, spacing } from "../styles/theme";
-import { useState } from "react";
+import { colors, radius, spacing } from "../../styles/theme";
 import { Ionicons } from "@expo/vector-icons";
 
 export default function PhotoPicker({

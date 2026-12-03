@@ -2,21 +2,17 @@ import { View, Text, Image, Pressable, FlatList, Alert, RefreshControl } from "r
 import { useEffect, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-
 import styles from "../styles/HomeScreen.styles";
 import { colors } from "../styles/theme";
 import { petsApi } from "../api";
 import PetCard from "../components/PetCard";
 import { useUserContext } from "../contexts/user/UserContext";
 
-
 export default function HomeScreen({ navigation }) {
     const { user } = useUserContext();
 
     const firstName = user?.user_metadata?.first_name || '';
-
     const lastName = user?.user_metadata?.last_name || '';
-
     const initials = `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase();
 
     const [featuredPets, setFeaturedPets] = useState([]);
@@ -51,14 +47,29 @@ export default function HomeScreen({ navigation }) {
                     </Text>
                 </View>
 
-                <Pressable
-                    style={styles.avatar}
-                    onPress={() => navigation.navigate("Profile")}
-                >
-                    <Text style={styles.avatarText}>
-                        {initials || "U"}
-                    </Text>
-                </Pressable>
+                <View style={styles.headerActions}>
+                    <Pressable
+                        style={styles.searchButton}
+                        onPress={() => navigation.navigate("BrowsePets")}
+                        hitSlop={15}
+                    >
+                        <Ionicons
+                            name="search-outline"
+                            size={22}
+                            color={colors.primaryDark}
+                        />
+                    </Pressable>
+
+                    <Pressable
+                        style={styles.avatar}
+                        onPress={() => navigation.navigate("Profile")}
+                        hitSlop={15}
+                    >
+                        <Text style={styles.avatarText}>
+                            {initials || "U"}
+                        </Text>
+                    </Pressable>
+                </View>
             </View>
 
             <View style={styles.banner}>
@@ -111,7 +122,7 @@ export default function HomeScreen({ navigation }) {
     return (
         <SafeAreaView style={styles.container} edges={["top"]}>
             <FlatList
-                refreshControl={<RefreshControl refreshing={false} onRefresh={handleRefresh} />}
+                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
                 data={featuredPets}
                 numColumns={2}
                 renderItem={({ item }) => (

@@ -85,26 +85,21 @@ export default StyleSheet.create({
         justifyContent: "center",
         borderRadius: radius.sm,
     },
-
     activeTab: {
         backgroundColor: colors.primary,
     },
-
     tabText: {
         fontSize: 14,
         fontWeight: "600",
         color: colors.textMuted,
     },
-
     activeTabText: {
         color: colors.surface,
     },
-
     listContent: {
         flexGrow: 1,
         paddingBottom: 20,
     },
-
     emptyText: {
         textAlign: "center",
         color: colors.textMuted,
